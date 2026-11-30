@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>shorts miner — fresh verticals under the radar</title>
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <h1>shorts<span>miner</span></h1>
+    </div>
+    <p class="tagline">fresh uploads, under the view ceiling, vertical only</p>
+  </header>
+
+  <main>
+    <div id="publish-bar" class="publish-bar" hidden></div>
+    <form id="search-form" class="search" autocomplete="off">
+      <input
+        id="q"
+        name="q"
+        type="search"
+        placeholder="roblox"
+        aria-label="Search topic"
+        spellcheck="false"
+        required
+      />
+      <button type="submit" id="go">mine</button>
+    </form>
+
+    <section class="filters" aria-label="Filters">
+      <label>
+        view ceiling
+        <input id="max-views" type="number" min="1" max="100000000" step="50" value="1000" />
+      </label>
+      <label>
+        uploaded
+        <select id="max-age">
+          <option value="0">any time</option>
+          <option value="1">last 24h</option>
+          <option value="7">last 7 days</option>
+          <option value="30" selected>last 30 days</option>
+          <option value="90">last 90 days</option>
+          <option value="365">last year</option>
+        </select>
+      </label>
+      <label>
+        length
+        <select id="max-duration">
+          <option value="15">≤ 15s</option>
+          <option value="30">≤ 30s</option>
+          <option value="60" selected>≤ 60s</option>
+          <option value="180">≤ 3 min</option>
+        </select>
+      </label>
+      <label>
+        source
+        <select id="source" title="Data API costs quota; page scrape does not">
+          <option value="auto" selected>auto</option>
+          <option value="api">api · quota</option>
+          <option value="scrape">scrape · free</option>
+        </select>
+      </label>
+      <label class="toggle">
+        <input id="vertical-only" type="checkbox" checked />
+        vertical only
+      </label>
+      <label>
+        depth
+        <select id="budget">
+          <option value="6">quick · 6 calls</option>
+          <option value="10" selected>normal · 10 calls</option>
+          <option value="16">deep · 16 calls</option>
+          <option value="24">max · 24 calls</option>
+        </select>
+      </label>
+    </section>
+
+    <section id="status-line" class="status-line" role="status" aria-live="polite">
+      rail empty — type a topic and hit mine
+    </section>
+
+    <section class="toolbar" id="toolbar" hidden>
+      <span id="count"></span>
+      <div class="toolbar-actions">
+        <button id="copy-all" type="button" class="ghost">copy all links</button>
+        <button id="more" type="button" class="ghost">dig deeper</button>
+      </div>
+    </section>
+
+    <section id="grid" class="grid" aria-live="polite"></section>
+    <section id="empty" class="empty" hidden></section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="foot">
+    <span>quota-aware · 100 units per search page</span>
+    <span id="downloader-state">checking downloader…</span>
+  </footer>
+
+  <script src="config.js?v=1796056739664"></script>
+  <script src="app.js?v=11" defer></script>
+</body>
+</html>
